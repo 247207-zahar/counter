@@ -1,0 +1,31 @@
+﻿@page "/clickcounter"
+@rendermode InteractiveServer
+
+<div class="counter-container">
+    <h3>Click Counter</h3>
+
+    <p class="fs-4">Current Count: <strong class="text-primary">@_count</strong></p>
+
+    <button class="btn btn-primary mb-3" @onclick="IncrementCount">Click Me!</button>
+
+    <hr />
+
+    <div class="mb-3 input-section">
+        <label class="form-label fw-bold">Set Count Manually:</label>
+
+        <input type="number"
+               @bind="_count"
+               @bind:event="oninput"
+               class="form-control"
+               style="width: 150px;" />
+
+        <span class="text-success d-block mt-1 small">✓ Synced via Two-Way Data Binding</span>
+    </div>
+</div>
+
+@code {
+    private int _count = 0;
+
+    // Event handler to increment count
+    private void IncrementCount() => _count++;
+}
